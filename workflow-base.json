@@ -1,0 +1,96 @@
+{
+  "name": "Find an internship abroad",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        16,
+        128
+      ],
+      "id": "f0b8f60c-5b87-48bd-a291-138b42280ef6",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "name": "Replace Me",
+      "typeVersion": 1,
+      "position": [
+        464,
+        128
+      ],
+      "id": "de2b5a0a-689f-46b1-b07c-bfc37d781c1c"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Make an array of all combinaisons with the technologies and \n\nconst cities = [\n  {\"city\": \"Berlin\"},\n  {\"city\": \"New York\"},\n  {\"city\": \"Barcelona\"},\n]\n\nconst technology = [\n  {\"technology\": \"crypto\"},\n  {\"technology\": \"devops\"},\n  {\"technology\": \"cybersecurity\"},\n  {\"technology\": \"iot\"}\n]\n\nconst combinations = cities.flatMap(cityObj => {\n  return technology.map(techObj => ({\n    city: cityObj.city,\n    technology: techObj.technology\n  }));\n});\n\nconsole.log(combinations);\nreturn combinations;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        128
+      ],
+      "id": "e4fd64dd-812d-4d77-b090-53ba45426e85",
+      "name": "Return combinations of cities and technology matrix"
+    },
+    {
+      "parameters": {
+        "content": "# 🎯 Workflow: Recherche de Stage à l'Étranger\n\n## Vue d'ensemble. \n\nCe workflow automatise la recherche de stages en combinant **villes × technologies**, puis enrichit les résultats avec un scoring et des analyses LLM.\n\n#\n---\n\n## 📋 Étapes du workflow\n\n| # | Étape | Description |\n|---|-------|-------------|\n| 1 | **Code JS** | Générer les combinaisons Villes × Technologies |\n| 2 | **Tavily API** | Rechercher les offres de stage |\n| 3 | **Résultats** | Récupérer le Top 5 par recherche |\n| 4 | **MCP Server** | Scorer les villes |\n| 5 | **Filtrage** | Appliquer vos critères personnalisés |\n| 6 | **LLM Extraction** | Extraire infos clés (date, salaire, compétences) |\n| 7 | **LLM Résumé** | Générer description courte |\n| 8 | **Export CSV** | Sauvegarder les résultats |\n| 9 | **LLM Synthèse** | Créer un rapport récapitulatif |\n| 10 | **Notification** | Envoyer alerte (Email/Slack/Discord) |\n\n---\n\n## ⚙️ Configuration requise\n\n### APIs nécessaires\n- [ ] **Tavily** : Clé API pour la recherche web\n- [ ] **LLM** : OpenAI / Gemini / Mistral (au choix)\n- [ ] **MCP Server** : Votre serveur de scoring (Partie 1)\n\n### Variables à personnaliser\n```\nTAVILY_API_KEY=votre_cle_tavily\nLLM_API_KEY=votre_cle_llm\nMCP_SERVER_URL=http://localhost:3000\n```\n\n---\n\n## 🏙️ Villes & Technologies\n\n### Villes (à adapter)\n- Berlin, New York, Barcelona\n- *Ajoutez vos villes préférées*\n\n### Technologies (à adapter)\n- crypto, devops, cybersecurity, iot\n- *Ajoutez vos domaines d'intérêt*\n\n---\n\n## 🔍 Critères de filtrage suggérés\n\n- Score ville minimum\n- Stage rémunéré uniquement\n- Durée de stage compatible\n- Pertinence du résultat\n- Date de début souhaitée\n\n---\n\n## ⚠️ Gestion des erreurs\n\nÀ implémenter en autonomie :\n- API timeout / rate limiting\n- Villes non trouvées dans le dataset\n- Résultats vides\n- Parsing LLM échoué\n\n---\n\n## 📤 Format de sortie attendu\n\n```json\n{\n  \"city\": \"Berlin\",\n  \"city_score\": 85,\n  \"technology\": \"devops\",\n  \"company\": \"Nom Entreprise\",\n  \"title\": \"DevOps Intern\",\n  \"url\": \"https://...\",\n  \"deadline\": \"2026-03-15\",\n  \"salary\": \"1200€/mois\",\n  \"duration\": \"6 mois\",\n  \"skills\": [\"Docker\", \"K8s\", \"CI/CD\"],\n  \"summary\": \"Description courte...\"\n}\n```\n\n---\n\n## ✅ Checklist avant rendu\n\n- [ ] Toutes les combinaisons sont générées\n- [ ] Tavily retourne des résultats pertinents\n- [ ] Scoring MCP fonctionne\n- [ ] Extraction LLM correcte\n- [ ] Filtrage actif\n- [ ] CSV bien formaté\n- [ ] Notification reçue\n- [ ] Workflow exporté en JSON\n\n---\n\n*GenAI Labs - Recherche de stage à l'étranger*\n",
+        "height": 2448,
+        "width": 896
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        208,
+        320
+      ],
+      "typeVersion": 1,
+      "id": "8307a8f4-2292-4a69-81d1-3eb64ecfa0bb",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Return combinations of cities and technology matrix",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace Me": {
+      "main": [
+        []
+      ]
+    },
+    "Return combinations of cities and technology matrix": {
+      "main": [
+        [
+          {
+            "node": "Replace Me",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "2c1da340-1f20-43f9-b130-cd7425493731",
+  "meta": {
+    "instanceId": "f74d28553ca6ef2776ad5aaa35eaf8e51f3234e14c9b005ec4572f91852d0ca9"
+  },
+  "id": "1go21MUjGLWQpmJl",
+  "tags": []
+}
