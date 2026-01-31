@@ -1,0 +1,17 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Copy the required files
+COPY city_scorer_server.py .
+COPY city_scorer_http.py .
+COPY scores.csv .
+
+# Install the mcp package (required by city_scorer_server.py)
+RUN pip install mcp
+
+# Expose port
+EXPOSE 8080
+
+# Run the HTTP server
+CMD ["python", "city_scorer_http.py"]
